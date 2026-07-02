@@ -1,0 +1,11 @@
+/* Bootstrap is imported for its grid/utility classes; the visual theme
+   itself is fully custom (see ./styles) to avoid the default Bootstrap look. */
+@import 'bootstrap/dist/css/bootstrap-grid.min.css';
+
+@import './styles/theme.css';
+@import './styles/animations.css';
+@import './styles/window.css';
+@import './styles/start.css';
+@import './styles/quiz.css';
+@import './styles/result.css';
+@import './styles/leaderboard.css';

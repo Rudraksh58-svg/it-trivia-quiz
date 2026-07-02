@@ -1,0 +1,84 @@
+.result-status-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 1.4rem;
+}
+.result-status-line .dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  animation: pulse-led 1.6s ease-in-out infinite;
+}
+
+.score-block {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+.score-readout {
+  font-family: var(--font-mono);
+  font-size: 44px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.score-readout .slash { color: var(--text-faint); font-weight: 400; }
+.score-of { font-family: var(--font-mono); font-size: 13px; color: var(--text-faint); margin-top: 4px; }
+
+.result-title { font-size: 19px; font-weight: 700; text-align: center; margin: 0 0 0.4rem; }
+.result-sub { font-family: var(--font-body); font-size: 14px; color: var(--text-secondary); text-align: center; margin: 0 0 1.5rem; line-height: 1.55; }
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 1.5rem;
+}
+.stat-card {
+  background: var(--bg-deep);
+  border: 1px solid var(--border-grid-soft);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 0.5rem;
+  text-align: center;
+}
+.stat-num { font-family: var(--font-mono); font-size: 19px; font-weight: 700; }
+.stat-lbl { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-faint); margin-top: 3px; }
+
+.result-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 1.6rem; }
+
+.save-score-form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 1.6rem;
+}
+.save-score-form input {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  padding: 10px 12px;
+  background: var(--bg-deep);
+  border: 1px solid var(--border-grid);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+}
+.save-score-form input:focus {
+  outline: none;
+  border-color: var(--accent-info);
+  box-shadow: 0 0 0 3px var(--accent-info-dim);
+}
+.save-score-form input::placeholder { color: var(--text-faint); }
+
+.saved-note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--status-good);
+  margin-bottom: 1.6rem;
+  animation: fade-up 0.3s ease;
+}

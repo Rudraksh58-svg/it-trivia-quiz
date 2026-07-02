@@ -1,0 +1,106 @@
+/* ============================================================
+   IT Trivia — "ops console" design tokens
+   A terminal / NOC-dashboard aesthetic: dark slate-navy surface,
+   monospace display type, and a semantic status-light color
+   system (green/amber/red/cyan) borrowed from real monitoring
+   tools rather than a single decorative accent.
+   ============================================================ */
+
+:root {
+  /* core palette */
+  --bg-deep: #0F1626;
+  --bg-deep-2: #0B1120;
+  --surface: #161F38;
+  --surface-raised: #1C2747;
+  --border-grid: #2B3A60;
+  --border-grid-soft: #212c4c;
+  --text-primary: #E9EEF9;
+  --text-secondary: #8C9BC0;
+  --text-faint: #5C6A92;
+
+  /* status-light system */
+  --status-good: #34D399;
+  --status-good-dim: #1B5240;
+  --status-warn: #F5A623;
+  --status-warn-dim: #5A3F12;
+  --status-bad: #FB6B6B;
+  --status-bad-dim: #5A2424;
+  --accent-info: #4FC3F7;
+  --accent-info-dim: #163A4D;
+
+  /* type */
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --font-body: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+
+  --shadow-window: 0 20px 60px -20px rgba(0, 0, 0, 0.6), 0 2px 0 rgba(255, 255, 255, 0.02) inset;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* faint dotted oscilloscope-grid backdrop */
+.console-shell {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4vh 16px;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(143, 161, 209, 0.16) 1px, transparent 0);
+  background-size: 26px 26px;
+  background-color: var(--bg-deep-2);
+  position: relative;
+}
+
+.console-shell::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(79, 195, 247, 0.07), transparent 60%);
+  pointer-events: none;
+}
+
+h1, h2, h3, .mono {
+  font-family: var(--font-mono);
+}
+
+a { color: var(--accent-info); }
+
+button {
+  font-family: inherit;
+}
+
+::selection {
+  background: var(--accent-info-dim);
+  color: var(--text-primary);
+}
+
+/* scrollbar (webkit) — keep it on theme, ignored gracefully elsewhere */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--bg-deep); }
+::-webkit-scrollbar-thumb { background: var(--border-grid); border-radius: 99px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
